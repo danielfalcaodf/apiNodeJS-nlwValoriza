@@ -23,7 +23,7 @@ class AuthenticateUserService {
 
         }
 
-        const token = sign({ email: user.email }, "88ff5683fc1a90be2f2bec0b51cba8c0", {
+        const token = sign({ email: user.email }, process.env.JWT_SECRET || "change_this_secret", {
             subject: user.id,
             expiresIn: "1d"
         })

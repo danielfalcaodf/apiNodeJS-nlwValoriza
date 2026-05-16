@@ -25,7 +25,9 @@ app.use(
     }
 );
 // http://localhost:3000
-app.listen(3000, () => console.log("Server is running")
+const PORT = process.env.PORT || 3001;
+const HOST = process.env.HOST || "0.0.0.0";
+app.listen(Number(PORT), String(HOST), () => console.log(`Server is running on ${HOST}:${PORT}`))
 );
 
 
